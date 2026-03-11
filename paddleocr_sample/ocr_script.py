@@ -3,7 +3,12 @@ import cv2
 import os
 
 def run_ocr(image_path):
+    import logging
+    logging.basicConfig(level=logging.INFO)
+    logger = logging.getLogger(__name__)
+    
     # Initialize PaddleOCR
+    logger.info("Initializing PaddleOCR...")
     # use_angle_cls=True enables orientation classification
     # lang='en' for English
     ocr = PaddleOCR(use_angle_cls=True, lang='en') 
